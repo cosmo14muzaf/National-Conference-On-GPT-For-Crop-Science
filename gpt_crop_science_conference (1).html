@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Conference on GPT for Crop Science</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c5530, #4a7c59);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+        
+        .header .date-venue {
+            font-size: 1.1rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        
+        .navbar {
+            background: #1e3a21;
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .navbar li {
+            margin: 0;
+        }
+        
+        .navbar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: background-color 0.3s;
+        }
+        
+        .navbar a:hover {
+            background-color: #4a7c59;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 3rem 0;
+        }
+        
+        .section h2 {
+            color: #2c5530;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #4a7c59;
+            margin: 0.5rem auto;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .about-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .about-card h3 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+        }
+        
+        .schedule-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .day-header {
+            background: #2c5530;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .schedule-table th,
+        .schedule-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .schedule-table th {
+            background: #f8f9fa;
+            color: #2c5530;
+            font-weight: bold;
+        }
+        
+        .time-slot {
+            background: #e8f5e8;
+            font-weight: bold;
+            color: #2c5530;
+            min-width: 150px;
+        }
+        
+        .speaker-name {
+            color: #4a7c59;
+            font-weight: bold;
+        }
+        
+        .speaker-title {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 0.2rem;
+        }
+        
+        .break {
+            background: #fff3cd;
+            color: #856404;
+            font-style: italic;
+        }
+        
+        .keynote {
+            background: #d1ecf1;
+            border-left: 4px solid #0c5460;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .contact-card h3 {
+            color: #2c5530;
+            margin-bottom: 1rem;
+        }
+        
+        .important-dates {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 2rem;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+        
+        .important-dates h3 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+        
+        .footer {
+            background: #1e3a21;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header .subtitle {
+                font-size: 1rem;
+            }
+            
+            .navbar ul {
+                flex-direction: column;
+            }
+            
+            .schedule-table {
+                font-size: 0.9rem;
+            }
+            
+            .schedule-table th,
+            .schedule-table td {
+                padding: 0.8rem 0.5rem;
+            }
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #a8e6cf 0%, #88d8a3 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 2rem 0;
+            color: #1e3a21;
+        }
+        
+        .highlight h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1>National Conference on GPT for Crop Science</h1>
+            <p class="subtitle">Harnessing Generative AI for Agricultural Innovation</p>
+            <div class="date-venue">
+                February 19-20, 2026 | Tamil Nadu Agricultural University, Coimbatore
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#schedule">Schedule</a></li>
+                <li><a href="#speakers">Speakers</a></li>
+                <li><a href="#registration">Registration</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="section">
+        <div class="container">
+            <div class="highlight">
+                <h3>Welcome to the Future of Agricultural Science</h3>
+                <p>Join leading experts, researchers, and professionals as we explore the transformative potential of Generative Pre-trained Transformers (GPT) in revolutionizing crop science, agricultural practices, and food security.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="container">
+            <h2>About the Conference</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Conference Objectives</h3>
+                    <p>To explore the applications of Large Language Models and GPT technologies in crop production, protection, and agricultural education. This conference aims to bridge the gap between AI innovation and practical agricultural solutions.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Who Should Attend</h3>
+                    <p>Agricultural researchers, data scientists, AI professionals, crop protection specialists, agricultural educators, graduate students, and industry professionals interested in the intersection of AI and agriculture.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Key Themes</h3>
+                    <p>• Large Language Models in Crop Science<br>• GPT in Agricultural Pedagogy<br>• AI-driven Crop Protection<br>• Multi-Omics and AI Integration<br>• Agricultural Chatbots and Extension</p>
+                </div>
+            </div>
+            
+            <div class="important-dates">
+                <h3>Important Dates</h3>
+                <p><strong>Pre-Conference Workshop:</strong> February 19, 2026</p>
+                <p><strong>Main Conference:</strong> February 20, 2026</p>
+                <p><strong>Registration Deadline:</strong> February 10, 2026</p>
+                <p><strong>Abstract Submission:</strong> January 31, 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="schedule" class="section">
+        <div class="container">
+            <h2>Conference Schedule</h2>
+            
+            <!-- Day 1 - Pre-Conference Workshop -->
+            <div class="schedule-container">
+                <div class="day-header">
+                    Day I - February 19, 2026: Pre-Conference Workshop
+                </div>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Event</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-slot">08:00 - 09:15</td>
+                            <td>Registration</td>
+                        </tr>
+                        <tr>
+                            <td class="time-slot">09:15 - 09:30</td>
+                            <td>
+                                <strong>Welcome Address</strong><br>
+                                <div class="speaker-name">Prof. Senthil Natesan, Ph.D, FNAAS</div>
+                                <div class="speaker-title">Director, Centre for Plant Molecular Biology & Biotechnology<br>Tamil Nadu Agricultural University, Coimbatore</div>
+                            </td>
+                        </tr>
+                        <tr class="keynote">
+                            <td class="time-slot">09:30 - 10:30</td>
+                            <td>
+                                <strong>The Power Behind the Prompt: Introduction to GPT</strong><br>
+                                <div class="speaker-name">Dr. Soman K. P.</div>
+                                <div class="speaker-title">Dean, School of Artificial Intelligence<br>Amrita Vishwa Vidyapeetham, Coimbatore</div>
+                            </td>
+                        </tr>
+                        <tr class="break">
+                            <td class="time-slot">10:30 - 10:45</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr class="keynote">
+                            <td class="time-slot">10:45 - 11:45</td>
+                            <td>
+                                <strong>Key Milestones in Large Language Model Development</strong><br>
+                                <div class="speaker-name">Dr. S. Sridevy</div>
+                                <div class="speaker-title">Professor (Computer Science)<br>Centre for Plant Molecular Biology & Biotechnology, TNAU</div>
+                            </td>
+                        </tr>
+                        <tr class="keynote">
+                            <td class="time-slot">11:45 - 12:45</td>
+                            <td>
+                                <strong>From Machine Learning to Large Language Models</strong><br>
+                                <div class="speaker-name">Dr. R. Sridhar</div>
+                                <div class="speaker-title">Director (Unaided wing)<br>Sri Ramakrishna Mission Vidyalaya, Coimbatore</div>
+                            </td>
+                        </tr>
+                        <tr class="break">
+                            <td class="time-slot">01:00 - 02:00</td>
+                            <td>Lunch Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-slot">02:00 - 03:30</td>
+                            <td>
+                                <strong>Hands-on: Popular models of GPT-4, Llama-3 and Claude-3</strong><br>
+                                <div class="speaker-name">Mr. Padmanabhan Srinivasan</div>
+                                <div class="speaker-title">Chief Software Architect<br>Easy Design Systems, Coimbatore</div>
+                            </td>
+                        </tr>
+                        <tr class="break">
+                            <td class="time-slot">03:30 - 03:45</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-slot">03:45 - 05:00</td>
+                            <td>
+                                <strong>Demonstration: Popular models of Mistral, Gemini and Copilot</strong><br>
+                                <div class="speaker-name">Mr. Padmanabhan Srinivasan</div>
+                                <div class="speaker-title">Chief Software Architect<br>Easy Design Systems, Coimbatore</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-slot">05:00 - 05:30</td>
+                            <td>Feedback from Participants</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Day 2 - Main Conference -->
+            <div class="schedule-container">
+                <div class="day-header">
+                    Day II - February 20, 2026: National Conference on GPT for Crop Science
+                </div>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Event</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-slot">08:00 - 09:00</td>
+                            <td>Registration</td>
+                        </tr>
+                        <tr class="keynote">
+                            <td class="time-slot">09:00 - 11:00</td>
+                            <td>
+                                <strong>Inauguration & Keynote Address</strong><br>
+                                <strong>GPT/BERT in Crop Production and Protection</strong><br>
+                                <div class="speaker-name">Dr. Bibekananda Kundu</div>
+                                <div class="speaker-title">Scientist - E<br>Centre for Development of Advanced Computing (C-DAC), Kolkata</div>
+                                <br><em>With Vice-Chancellor, University Officers, Heads of Departments, Faculty members and Participants</em>
+                            </td>
+                        </tr>
+                        <tr class="break">
+                            <td class="time-slot">11:00 - 11:15</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr class="keynote">
+                            <td class="time-slot">11:15 - 12:00</td>
+                            <td>
+                                <strong>Integrating GPTs in Agricultural Sciences Pedagogy</strong><br>
+                                <div class="speaker-name">Dr. P. Ramasundaram, Ph.D.</div>
+                                <div class="speaker-title">Former National Coordinator - NAHEP<br>Principal Scientist (Retd.), ICAR, New Delhi</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-slot">12:00 - 01:00</td>
+                            <td>
+                                <strong>Parallel Poster Sessions:</strong><br>
+                                1. Large Language Models in Crop Production and Protection<br>
+                                2. GPT in Pedagogy
+                            </td>
+                        </tr>
+                        <tr class="break">
+                            <td class="time-slot">01:00 - 02:00</td>
+                            <td>Lunch Break</td>
+                        </tr>
+                        <tr class="keynote">
+                            <td class="time-slot">02:00 - 02:45</td>
+                            <td>
+                                <strong>Intelligent Chatbots in Agricultural Extension</strong><br>
+                                <div class="speaker-name">Dr. Akshay Nambi</div>
+                                <div class="speaker-title">Principal Researcher<br>Microsoft Research India, Bengaluru</div>
+                            </td>
+                        </tr>
+                        <tr class="keynote">
+                            <td class="time-slot">02:45 - 03:30</td>
+                            <td>
+                                <strong>Revolutionizing Multi-Omics with GPTs</strong><br>
+                                <div class="speaker-name">Prof. D. Sundar</div>
+                                <div class="speaker-title">Director<br>Institute of Bioinformatics and Applied Biotechnology, Bengaluru</div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-slot">03:30 - 04:30</td>
+                            <td>
+                                <strong>Parallel Poster Sessions:</strong><br>
+                                1. Agricultural Intelligent Chatbots<br>
+                                2. Generative AI in Multi-Omics and Small Molecule Discovery
+                            </td>
+                        </tr>
+                        <tr class="break">
+                            <td class="time-slot">04:30 - 05:00</td>
+                            <td>Tea Break</td>
+                        </tr>
+                        <tr>
+                            <td class="time-slot">05:00 - 05:30</td>
+                            <td><strong>Valedictory Session</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="speakers" class="section">
+        <div class="container">
+            <h2>Distinguished Speakers</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Dr. Bibekananda Kundu</h3>
+                    <p><strong>Keynote Speaker</strong><br>Scientist - E, Centre for Development of Advanced Computing (C-DAC), Kolkata. Expert in AI applications for agricultural sciences.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Dr. Akshay Nambi</h3>
+                    <p><strong>Invited Speaker</strong><br>Principal Researcher at Microsoft Research India, Bengaluru. Specializes in intelligent systems and agricultural technology.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Prof. D. Sundar</h3>
+                    <p><strong>Invited Speaker</strong><br>Director, Institute of Bioinformatics and Applied Biotechnology, Bengaluru. Leading expert in computational biology and multi-omics.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Dr. P. Ramasundaram</h3>
+                    <p><strong>Invited Speaker</strong><br>Former National Coordinator - NAHEP, Principal Scientist (Retd.), ICAR, New Delhi. Pioneer in agricultural education and technology integration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registration" class="section">
+        <div class="container">
+            <h2>Registration Information</h2>
+            <div class="highlight">
+                <h3>Register Now</h3>
+                <p>Limited seats available. Early bird registration closes on February 10, 2026.</p>
+                <p>Registration includes access to all sessions, workshop materials, refreshments, and conference kit.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="container">
+            <h2>Contact Information</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Conference Venue</h3>
+                    <p>Centre for Plant Molecular Biology & Biotechnology<br>
+                    Tamil Nadu Agricultural University<br>
+                    Coimbatore, Tamil Nadu<br>
+                    India</p>
+                </div>
+                <div class="contact-card">
+                    <h3>Contact Person</h3>
+                    <p>Prof. Senthil Natesan, Ph.D, FNAAS<br>
+                    Director<br>
+                    Email: conference@tnau.ac.in<br>
+                    Phone: +91-XXX-XXX-XXXX</p>
+                </div>
+                <div class="contact-card">
+                    <h3>Registration Queries</h3>
+                    <p>Registration Desk<br>
+                    Email: registration@tnau.ac.in<br>
+                    Phone: +91-XXX-XXX-XXXX<br>
+                    Timings: 9:00 AM - 5:00 PM</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 National Conference on GPT for Crop Science</p>
+            <p>Organized by Centre for Plant Molecular Biology & Biotechnology, Tamil Nadu Agricultural University</p>
+            <p>Coimbatore, Tamil Nadu, India</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Highlight current section in navigation
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.navbar a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
